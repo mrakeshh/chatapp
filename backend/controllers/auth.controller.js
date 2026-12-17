@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import User from "../models/user.model.js";
 import bycrypt from "bcryptjs";
+import genToken from "../config/token.js";
 
 export const Signup = async (req, res) => {
   try {
@@ -64,7 +65,8 @@ export const Login = async (req, res) => {
 };
 export const Logout = async (req, res) => {
     try {
-        
+        res.clearCookie("token")
+        return res.status(200).json({message: "Logged out successfully"})
     } catch (error) {
         return res.status(400).json({message: "Logout error"})
     }
